@@ -1,0 +1,2019 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FOCUS Founder Scorecard</title>
+
+  <!-- ================================================================
+       FONTS
+       Cormorant Garamond: editorial serif with analytical authority
+       IBM Plex Sans: technical, precise, professional body text
+  ================================================================ -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    /* ================================================================
+       CSS VARIABLES — edit here to retheme the entire app
+    ================================================================ */
+    :root {
+      /* Dark surface palette */
+      --bg:           #0D0D0D;   /* near-black page background */
+      --surface:      #161616;   /* card background */
+      --surface-2:    #1E1E1E;   /* elevated card / option bg */
+      --surface-3:    #252525;   /* subtle hover / input bg */
+      --border:       #2A2A2A;   /* subtle border */
+      --border-light: #333333;   /* slightly more visible border */
+
+      /* Text */
+      --ink:          #F0EFE9;   /* primary text — warm white */
+      --ink-muted:    #888880;   /* secondary text */
+      --ink-dim:      #555550;   /* very muted — labels, meta */
+
+      /* Accent — a restrained amber for data highlights */
+      --accent:       #C8A96A;   /* warm amber accent */
+      --accent-dim:   rgba(200, 169, 106, 0.12);
+
+      /* CTA */
+      --cta-bg:       #F0EFE9;   /* primary button background */
+      --cta-fg:       #0D0D0D;   /* primary button text */
+
+      /* Score colors */
+      --score-low:    #C0392B;   /* red for weak scores */
+      --score-mid:    #C8A96A;   /* amber for mid scores */
+      --score-high:   #5A9E72;   /* green for strong scores */
+
+      /* Fonts */
+      --font-display: 'Cormorant Garamond', serif;
+      --font-body:    'IBM Plex Sans', sans-serif;
+
+      /* Shape */
+      --radius:       8px;
+      --radius-lg:    12px;
+      --max-w:        660px;
+    }
+
+    /* ================================================================
+       RESET
+    ================================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 16px 80px;
+      -webkit-font-smoothing: antialiased;
+      background-image:
+        radial-gradient(ellipse 600px 400px at 50% 0%, rgba(200,169,106,0.04) 0%, transparent 70%);
+    }
+
+    /* ================================================================
+       APP WRAPPER
+    ================================================================ */
+    .app-shell {
+      width: 100%;
+      max-width: var(--max-w);
+    }
+
+    /* ================================================================
+       SCREEN VISIBILITY
+    ================================================================ */
+    .screen { display: none; }
+    .screen.active {
+      display: block;
+      animation: screenIn 0.3s ease forwards;
+    }
+
+    @keyframes screenIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ================================================================
+       TOP NAV / BRAND
+    ================================================================ */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 24px 0 28px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 32px;
+    }
+
+    .brand-mark {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 28px;
+      height: 28px;
+      border: 1.5px solid var(--accent);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 0.85rem;
+      color: var(--accent);
+      letter-spacing: 0.02em;
+    }
+
+    .brand-name {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .brand-meta {
+      font-size: 0.68rem;
+      color: var(--ink-dim);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* ================================================================
+       CARD
+    ================================================================ */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 40px 38px;
+    }
+
+    @media (max-width: 520px) {
+      .card { padding: 26px 20px; }
+    }
+
+    /* ================================================================
+       TYPOGRAPHY
+    ================================================================ */
+    .display {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 6.5vw, 3.2rem);
+      font-weight: 500;
+      line-height: 1.1;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+      margin-bottom: 16px;
+    }
+
+    .display em { font-style: italic; color: var(--accent); }
+
+    .display-sm {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 4.5vw, 2rem);
+      font-weight: 500;
+      line-height: 1.2;
+      color: var(--ink);
+      margin-bottom: 12px;
+    }
+
+    .lead {
+      font-size: 0.95rem;
+      font-weight: 300;
+      color: var(--ink-muted);
+      line-height: 1.7;
+    }
+
+    .eyebrow {
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 14px;
+      display: block;
+    }
+
+    /* ================================================================
+       BUTTONS
+    ================================================================ */
+    .btn {
+      display: inline-block;
+      font-family: var(--font-body);
+      font-size: 0.88rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      border: none;
+      border-radius: var(--radius);
+      padding: 14px 26px;
+      transition: all 0.18s ease;
+      text-decoration: none;
+      text-align: center;
+    }
+
+    .btn-primary {
+      background: var(--cta-bg);
+      color: var(--cta-fg);
+      width: 100%;
+      padding: 16px 26px;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+    .btn-primary:hover {
+      background: #fff;
+      transform: translateY(-1px);
+      box-shadow: 0 8px 28px rgba(240,239,233,0.15);
+    }
+    .btn-primary:active { transform: translateY(0); }
+
+    .btn-unlock {
+      background: var(--accent);
+      color: #0D0D0D;
+      width: 100%;
+      padding: 16px 26px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+    .btn-unlock:hover {
+      background: #d9bb80;
+      transform: translateY(-1px);
+      box-shadow: 0 8px 28px rgba(200,169,106,0.3);
+    }
+
+    .btn-book {
+      background: transparent;
+      color: var(--ink);
+      border: 1.5px solid var(--border-light);
+      width: 100%;
+      padding: 15px 26px;
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+    .btn-book:hover {
+      border-color: var(--ink);
+      background: rgba(240,239,233,0.06);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--ink-dim);
+      font-size: 0.82rem;
+      padding: 8px 0;
+      font-weight: 400;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .btn-ghost:hover { color: var(--ink-muted); }
+
+    /* ================================================================
+       FORM ELEMENTS
+    ================================================================ */
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 12px 14px;
+      background: var(--surface-3);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius);
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+      color: var(--ink);
+      outline: none;
+      appearance: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      border-color: var(--accent);
+      background: var(--surface-2);
+    }
+
+    .form-group input::placeholder { color: var(--ink-dim); }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    @media (max-width: 480px) {
+      .form-row { grid-template-columns: 1fr; }
+    }
+
+    /* custom select arrow */
+    .form-group select {
+      background-image: url("data:image/svg+xml,%3Csvg width='10' height='6' viewBox='0 0 10 6' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1L5 5L9 1' stroke='%23888880' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      padding-right: 36px;
+      cursor: pointer;
+    }
+
+    .form-group select option { background: #1E1E1E; color: var(--ink); }
+
+    /* ================================================================
+       PROGRESS BAR
+    ================================================================ */
+    .progress-wrap { margin-bottom: 30px; }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      color: var(--ink-dim);
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      margin-bottom: 10px;
+    }
+
+    .progress-track {
+      height: 2px;
+      background: var(--border-light);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 99px;
+      transition: width 0.45s ease;
+    }
+
+    /* ================================================================
+       CATEGORY CHIP (shown above question)
+    ================================================================ */
+    .category-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      border: 1px solid rgba(200,169,106,0.25);
+      background: rgba(200,169,106,0.08);
+      padding: 5px 10px;
+      border-radius: 99px;
+      margin-bottom: 18px;
+    }
+
+    /* ================================================================
+       QUESTION
+    ================================================================ */
+    .question-text {
+      font-family: var(--font-display);
+      font-size: clamp(1.2rem, 3.8vw, 1.55rem);
+      font-weight: 500;
+      line-height: 1.35;
+      color: var(--ink);
+      margin-bottom: 26px;
+    }
+
+    /* ================================================================
+       OPTIONS
+    ================================================================ */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 26px;
+    }
+
+    .option-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+      padding: 14px 16px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius);
+      cursor: pointer;
+      text-align: left;
+      font-family: var(--font-body);
+      font-size: 0.88rem;
+      font-weight: 300;
+      color: var(--ink-muted);
+      line-height: 1.5;
+      width: 100%;
+      transition: all 0.16s ease;
+    }
+
+    .option-btn:hover {
+      border-color: rgba(200,169,106,0.4);
+      color: var(--ink);
+      background: var(--surface-3);
+    }
+
+    .option-btn.selected {
+      border-color: var(--accent);
+      background: rgba(200,169,106,0.1);
+      color: var(--ink);
+    }
+
+    .option-btn.selected .option-letter {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #0D0D0D;
+    }
+
+    .option-letter {
+      min-width: 22px;
+      height: 22px;
+      border: 1px solid var(--border-light);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      flex-shrink: 0;
+      margin-top: 1px;
+      transition: all 0.16s ease;
+    }
+
+    /* ================================================================
+       QUESTION NAV
+    ================================================================ */
+    .q-nav {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .q-back {
+      background: none;
+      border: 1px solid var(--border-light);
+      color: var(--ink-muted);
+      font-family: var(--font-body);
+      font-size: 0.82rem;
+      padding: 11px 18px;
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+    .q-back:hover { border-color: var(--ink-muted); color: var(--ink); }
+
+    .q-next {
+      flex: 1;
+      background: var(--cta-bg);
+      color: var(--cta-fg);
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 13px 22px;
+      border-radius: var(--radius);
+      cursor: pointer;
+      border: none;
+      transition: all 0.18s ease;
+    }
+    .q-next:hover { background: #fff; }
+
+    /* ================================================================
+       SCORECARD GRID (on result pages)
+    ================================================================ */
+    .scorecard-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin-bottom: 28px;
+    }
+
+    @media (max-width: 520px) {
+      .scorecard-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .score-cell {
+      background: var(--surface-2);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius);
+      padding: 12px 10px;
+      text-align: center;
+      position: relative;
+    }
+
+    .score-cell.is-primary {
+      border-color: var(--accent);
+      background: rgba(200,169,106,0.08);
+    }
+
+    .score-cell-label {
+      font-size: 0.6rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-dim);
+      margin-bottom: 6px;
+      line-height: 1.3;
+    }
+
+    .score-cell.is-primary .score-cell-label { color: var(--accent); }
+
+    .score-cell-num {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      font-weight: 500;
+      line-height: 1;
+      color: var(--ink-muted);
+    }
+
+    .score-cell.is-primary .score-cell-num { color: var(--ink); }
+
+    .score-cell-bar {
+      height: 3px;
+      background: var(--border-light);
+      border-radius: 99px;
+      margin-top: 8px;
+      overflow: hidden;
+    }
+
+    .score-cell-fill {
+      height: 100%;
+      border-radius: 99px;
+      background: var(--ink-dim);
+    }
+
+    .score-cell.is-primary .score-cell-fill { background: var(--accent); }
+
+    /* ================================================================
+       RESULT SECTIONS
+    ================================================================ */
+    .result-header {
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 28px;
+    }
+
+    .result-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      border: 1px solid rgba(200,169,106,0.3);
+      padding: 6px 12px;
+      border-radius: 99px;
+      margin-bottom: 18px;
+    }
+
+    .result-tag::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      background: var(--accent);
+      border-radius: 50%;
+    }
+
+    .result-headline {
+      font-family: var(--font-display);
+      font-size: clamp(1.7rem, 5vw, 2.4rem);
+      font-weight: 500;
+      line-height: 1.15;
+      color: var(--ink);
+      margin-bottom: 12px;
+      letter-spacing: -0.01em;
+    }
+
+    .result-sub {
+      font-size: 0.92rem;
+      font-weight: 300;
+      color: var(--ink-muted);
+      line-height: 1.6;
+    }
+
+    .section {
+      margin-bottom: 28px;
+    }
+
+    .section-title {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink-dim);
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-body {
+      font-size: 0.93rem;
+      font-weight: 300;
+      color: var(--ink-muted);
+      line-height: 1.72;
+    }
+
+    .bullet-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .bullet-list li {
+      display: flex;
+      gap: 14px;
+      font-size: 0.9rem;
+      font-weight: 300;
+      color: var(--ink-muted);
+      line-height: 1.6;
+    }
+
+    .bullet-list li::before {
+      content: '→';
+      color: var(--accent);
+      flex-shrink: 0;
+      font-size: 0.85rem;
+      margin-top: 1px;
+    }
+
+    /* ================================================================
+       IMPACT ESTIMATOR (paid result only)
+    ================================================================ */
+    .impact-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 4px;
+    }
+
+    @media (max-width: 480px) {
+      .impact-grid { grid-template-columns: 1fr; }
+    }
+
+    .impact-cell {
+      background: var(--surface-2);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius);
+      padding: 18px 16px;
+    }
+
+    .impact-cell-label {
+      font-size: 0.63rem;
+      font-weight: 600;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--ink-dim);
+      margin-bottom: 8px;
+    }
+
+    .impact-cell-value {
+      font-family: var(--font-display);
+      font-size: clamp(1.3rem, 4vw, 1.7rem);
+      font-weight: 500;
+      color: var(--ink);
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+
+    .impact-cell-desc {
+      font-size: 0.75rem;
+      color: var(--ink-dim);
+      line-height: 1.45;
+    }
+
+    .impact-disclaimer {
+      font-size: 0.73rem;
+      color: var(--ink-dim);
+      text-align: center;
+      margin-top: 10px;
+      line-height: 1.5;
+      font-style: italic;
+    }
+
+    /* ================================================================
+       UPGRADE BOX (free result)
+    ================================================================ */
+    .upgrade-box {
+      background: linear-gradient(135deg, rgba(200,169,106,0.08) 0%, rgba(200,169,106,0.04) 100%);
+      border: 1px solid rgba(200,169,106,0.25);
+      border-radius: var(--radius-lg);
+      padding: 30px 26px;
+      margin-top: 8px;
+      text-align: center;
+    }
+
+    .upgrade-eyebrow {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    .upgrade-headline {
+      font-family: var(--font-display);
+      font-size: clamp(1.2rem, 3.8vw, 1.55rem);
+      font-weight: 500;
+      color: var(--ink);
+      margin-bottom: 12px;
+      line-height: 1.25;
+    }
+
+    .upgrade-body {
+      font-size: 0.87rem;
+      font-weight: 300;
+      color: var(--ink-muted);
+      line-height: 1.65;
+      margin-bottom: 22px;
+    }
+
+    .unlock-list {
+      list-style: none;
+      text-align: left;
+      margin: 0 auto 22px;
+      max-width: 340px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .unlock-list li {
+      display: flex;
+      gap: 10px;
+      font-size: 0.85rem;
+      font-weight: 300;
+      color: var(--ink-muted);
+      line-height: 1.4;
+    }
+
+    .unlock-list li::before {
+      content: '✓';
+      color: var(--accent);
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    /* ================================================================
+       CTA SECTION (paid result)
+    ================================================================ */
+    .cta-block {
+      background: var(--surface-2);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 32px 26px;
+      text-align: center;
+    }
+
+    .cta-headline {
+      font-family: var(--font-display);
+      font-size: clamp(1.3rem, 4vw, 1.8rem);
+      font-weight: 500;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+
+    .cta-body {
+      font-size: 0.88rem;
+      font-weight: 300;
+      color: var(--ink-muted);
+      line-height: 1.65;
+      margin-bottom: 22px;
+    }
+
+    /* ================================================================
+       URGENCY BOX (paid result)
+    ================================================================ */
+    .urgency-box {
+      background: rgba(192, 57, 43, 0.06);
+      border: 1px solid rgba(192, 57, 43, 0.2);
+      border-left: 3px solid #C0392B;
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 28px;
+    }
+
+    .urgency-box .section-title {
+      color: rgba(192, 57, 43, 0.7);
+      border-bottom-color: rgba(192, 57, 43, 0.15);
+    }
+
+    .urgency-body {
+      font-size: 0.9rem;
+      font-weight: 300;
+      color: var(--ink-muted);
+      line-height: 1.7;
+    }
+
+    /* ================================================================
+       DIVIDER
+    ================================================================ */
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 26px 0;
+    }
+
+    /* ================================================================
+       INTRO SCREEN SPECIFICS
+    ================================================================ */
+    .intro-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 28px 0 32px;
+    }
+
+    .stat-cell {
+      background: var(--surface-2);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius);
+      padding: 16px 14px;
+      text-align: center;
+    }
+
+    .stat-value {
+      font-family: var(--font-display);
+      font-size: 1.7rem;
+      font-weight: 500;
+      color: var(--ink);
+      display: block;
+      line-height: 1;
+      margin-bottom: 5px;
+    }
+
+    .stat-label {
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: var(--ink-dim);
+      text-transform: uppercase;
+    }
+
+    /* category icons for intro */
+    .categories-preview {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 20px 0 28px;
+    }
+
+    .cat-pill {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      border: 1px solid var(--border-light);
+      padding: 6px 12px;
+      border-radius: 99px;
+    }
+
+    /* ================================================================
+       ERROR
+    ================================================================ */
+    .error-msg {
+      font-size: 0.78rem;
+      color: #C0392B;
+      margin-top: 8px;
+      display: none;
+    }
+    .error-msg.visible { display: block; }
+
+    /* ================================================================
+       FOOTER
+    ================================================================ */
+    .app-footer {
+      text-align: center;
+      font-size: 0.68rem;
+      color: var(--ink-dim);
+      margin-top: 36px;
+      letter-spacing: 0.06em;
+    }
+
+    /* ================================================================
+       UTILITY
+    ================================================================ */
+    .mt-8  { margin-top: 8px; }
+    .mt-16 { margin-top: 16px; }
+    .mt-20 { margin-top: 20px; }
+    .mt-24 { margin-top: 24px; }
+    .text-center { text-align: center; }
+    .text-muted { color: var(--ink-muted); }
+
+  </style>
+</head>
+<body>
+
+  <!-- ================================================================
+       TOP BAR — visible on every screen
+  ================================================================ -->
+  <div style="width:100%; max-width: var(--max-w);">
+    <div class="top-bar">
+      <div class="brand-mark">
+        <div class="brand-icon">F</div>
+        <span class="brand-name">Blackline Strategy Partners</span>
+      </div>
+      <span class="brand-meta">Diagnostic Tool</span>
+    </div>
+  </div>
+
+  <!-- ================================================================
+       APP SHELL
+  ================================================================ -->
+  <div class="app-shell">
+
+
+    <!-- ==============================================================
+         SCREEN 1: INTRO / WELCOME
+    ============================================================== -->
+    <div class="screen active" id="screen-intro">
+      <div class="card">
+
+        <span class="eyebrow">Free Diagnostic · 10 Questions</span>
+
+        <h1 class="display"><em>FOCUS</em><br>Founder Scorecard</h1>
+
+        <p class="lead" style="margin-bottom:26px;">
+          A diagnostic for active founders who need to identify the bottleneck slowing growth in their business.
+        </p>
+
+        <!-- Category preview pills -->
+        <div class="categories-preview">
+          <span class="cat-pill">Founder Vision</span>
+          <span class="cat-pill">Offer Clarity</span>
+          <span class="cat-pill">Customer Acquisition</span>
+          <span class="cat-pill">Unit Economics</span>
+          <span class="cat-pill">Systems & Scalability</span>
+        </div>
+
+        <!-- Stats strip -->
+        <div class="intro-stats">
+          <div class="stat-cell">
+            <span class="stat-value">10</span>
+            <span class="stat-label">Questions</span>
+          </div>
+          <div class="stat-cell">
+            <span class="stat-value">~5</span>
+            <span class="stat-label">Minutes</span>
+          </div>
+          <div class="stat-cell">
+            <span class="stat-value">Free</span>
+            <span class="stat-label">No Cost</span>
+          </div>
+        </div>
+
+        <p class="lead" style="margin-bottom:28px;">
+          Most businesses are not stuck because of effort. They're stuck because one specific constraint is quietly limiting everything else. This scorecard identifies it.
+        </p>
+
+        <button class="btn btn-primary" onclick="showScreen('screen-intake')">
+          Start the Scorecard →
+        </button>
+
+        <p class="lead text-center mt-16" style="font-size:0.78rem; color:var(--ink-dim);">
+          Your results are private. We do not share or sell your information.
+        </p>
+
+      </div>
+    </div><!-- /screen-intro -->
+
+
+    <!-- ==============================================================
+         SCREEN 2: INTAKE
+    ============================================================== -->
+    <div class="screen" id="screen-intake">
+      <div class="card">
+
+        <span class="eyebrow">Before We Begin</span>
+        <h2 class="display-sm">Tell us about your business</h2>
+        <p class="lead" style="margin-bottom:26px;">
+          This information personalizes your scorecard results and impact estimates.
+        </p>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="in-fname">First Name *</label>
+            <input type="text" id="in-fname" placeholder="Alex" />
+          </div>
+          <div class="form-group">
+            <label for="in-email">Email Address *</label>
+            <input type="email" id="in-email" placeholder="you@domain.com" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="in-biz">Business / Company Name *</label>
+          <input type="text" id="in-biz" placeholder="e.g. Acme Co., Your Brand, TBD" />
+        </div>
+
+        <!-- Revenue band — feeds the impact calculator -->
+        <div class="form-group">
+          <label for="in-revenue">Annual Revenue (Current or Projected) *</label>
+          <select id="in-revenue">
+            <option value="" disabled selected>Select your revenue range…</option>
+            <option value="pre-revenue">Pre-revenue — not yet generating income</option>
+            <option value="under-50k">Under $50K/year</option>
+            <option value="50k-100k">$50K – $100K/year</option>
+            <option value="100k-250k">$100K – $250K/year</option>
+            <option value="250k-400k">$250K – $400K/year</option>
+            <option value="400k-750k">$400K – $750K/year</option>
+            <option value="750k-plus">$750K+/year</option>
+          </select>
+        </div>
+
+        <!-- Business type (optional) -->
+        <div class="form-group">
+          <label for="in-type">Business Type <span style="font-weight:300; text-transform:none;">(optional)</span></label>
+          <select id="in-type">
+            <option value="" disabled selected>Select a category…</option>
+            <option value="service">Service / Consulting / Coaching</option>
+            <option value="saas">Software / SaaS / App</option>
+            <option value="product">Physical Product / E-commerce</option>
+            <option value="content">Content / Creator / Media</option>
+            <option value="agency">Agency / Freelance</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+
+        <p id="intake-err" class="error-msg">Please complete all required fields to continue.</p>
+
+        <button class="btn btn-primary" onclick="submitIntake()">Continue →</button>
+
+        <div class="mt-16 text-center">
+          <button class="btn btn-ghost" onclick="showScreen('screen-intro')">← Back</button>
+        </div>
+
+      </div>
+    </div><!-- /screen-intake -->
+
+
+    <!-- ==============================================================
+         SCREEN 3: QUESTIONS
+    ============================================================== -->
+    <div class="screen" id="screen-questions">
+      <div class="card">
+
+        <!-- Progress -->
+        <div class="progress-wrap">
+          <div class="progress-meta">
+            <span id="q-progress-label">Question 1 of 10</span>
+            <span id="q-progress-pct">10%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="q-progress-fill" style="width:10%;"></div>
+          </div>
+        </div>
+
+        <!-- Category chip -->
+        <div id="q-category-chip" class="category-chip">Founder Vision</div>
+
+        <!-- Question text -->
+        <h3 class="question-text" id="q-text">Question text goes here</h3>
+
+        <!-- Options -->
+        <div class="options-list" id="q-options"></div>
+
+        <!-- Nav -->
+        <div class="q-nav">
+          <button class="q-back" id="q-back-btn" onclick="prevQuestion()">← Back</button>
+          <button class="q-next" id="q-next-btn" onclick="nextQuestion()">Next →</button>
+        </div>
+
+      </div>
+    </div><!-- /screen-questions -->
+
+
+    <!-- ==============================================================
+         SCREEN 4: FREE RESULT
+    ============================================================== -->
+    <div class="screen" id="screen-free-result">
+      <div class="card">
+
+        <!-- SCORECARD VISUALIZATION -->
+        <div class="section">
+          <p class="section-title">Your Scorecard</p>
+          <div class="scorecard-grid" id="free-scorecard-grid"></div>
+        </div>
+
+        <!-- Result header -->
+        <div class="result-header">
+          <div class="result-tag" id="free-result-tag">Primary Bottleneck</div>
+          <h2 class="result-headline" id="free-result-headline">Primary Bottleneck: Offer Clarity</h2>
+          <p class="result-sub" id="free-result-sub"></p>
+        </div>
+
+        <!-- What this means -->
+        <div class="section">
+          <p class="section-title">What This Means</p>
+          <p class="section-body" id="free-meaning"></p>
+        </div>
+
+        <!-- How it shows up -->
+        <div class="section">
+          <p class="section-title">How This Bottleneck Shows Up</p>
+          <ul class="bullet-list" id="free-bullets"></ul>
+        </div>
+
+        <!-- What to do next -->
+        <div class="section">
+          <p class="section-title">What to Do Next</p>
+          <p class="section-body" id="free-next"></p>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- UPGRADE SECTION -->
+        <div class="upgrade-box">
+          <p class="upgrade-eyebrow">Full Breakdown Available</p>
+          <h3 class="upgrade-headline">See what this bottleneck is costing you — and your next best moves</h3>
+          <p class="upgrade-body">
+            The free result names your primary constraint. The full breakdown quantifies the impact — in time, revenue, and missed opportunity — and gives you a prioritized action plan to break through it.
+          </p>
+
+          <ul class="unlock-list">
+            <li>Estimated annual revenue leakage from this constraint</li>
+            <li>Weekly time waste analysis</li>
+            <li>90-day missed growth opportunity estimate</li>
+            <li>Your Next Best Moves — a prioritized action plan</li>
+            <li>Why This Matters Now — urgency context</li>
+          </ul>
+
+          <!-- ⚙️ REPLACE HREF WITH YOUR STRIPE LINK -->
+          <a href="https://example.com/stripe-link-placeholder" class="btn btn-unlock" target="_blank" rel="noopener">
+            Unlock Full Breakdown →
+          </a>
+          <p style="font-size:0.72rem; color:var(--ink-dim); margin-top:10px;">
+            One-time access. Instant delivery.
+          </p>
+        </div>
+
+      </div>
+    </div><!-- /screen-free-result -->
+
+
+    <!-- ==============================================================
+         SCREEN 5: PAID RESULT
+         Structure is complete and ready to wire up.
+         Auto-unlocks via ?paid=true URL param after Stripe payment.
+         Or call unlockPaidResult() directly for testing.
+    ============================================================== -->
+    <div class="screen" id="screen-paid-result">
+      <div class="card">
+
+        <!-- SCORECARD VISUALIZATION -->
+        <div class="section">
+          <p class="section-title">Your Full Scorecard</p>
+          <div class="scorecard-grid" id="paid-scorecard-grid"></div>
+        </div>
+
+        <!-- Header -->
+        <div class="result-header">
+          <div class="result-tag" id="paid-result-tag">Primary Bottleneck</div>
+          <h2 class="result-headline" id="paid-result-headline">Primary Bottleneck: Offer Clarity</h2>
+          <p class="result-sub" id="paid-result-sub"></p>
+        </div>
+
+        <!-- Deep explanation -->
+        <div class="section">
+          <p class="section-title">The Full Picture</p>
+          <p class="section-body" id="paid-deep"></p>
+        </div>
+
+        <!-- ═══════════════════════════════════
+             IMPACT ESTIMATOR — THE KEY DIFFERENTIATOR
+        ═══════════════════════════════════ -->
+        <div class="section">
+          <p class="section-title">What This Constraint May Be Costing You</p>
+          <div class="impact-grid" id="paid-impact-grid">
+            <!-- Populated by JS -->
+          </div>
+          <p class="impact-disclaimer" id="paid-impact-disclaimer"></p>
+        </div>
+
+        <!-- Why this matters now -->
+        <div class="urgency-box">
+          <p class="section-title">Why This Matters Now</p>
+          <p class="urgency-body" id="paid-urgency"></p>
+        </div>
+
+        <!-- Next best moves -->
+        <div class="section">
+          <p class="section-title">Your Next Best Moves</p>
+          <ul class="bullet-list" id="paid-moves"></ul>
+        </div>
+
+        <!-- CTA: Book strategy session -->
+        <div class="cta-block">
+          <p class="section-title">Ready to Move?</p>
+          <h3 class="cta-headline">Book a Strategy Session</h3>
+          <p class="cta-body">
+            In 60 minutes, we'll map your specific bottleneck, build a clear 30-day priority plan, and identify the highest-leverage moves available to your business right now. No generic frameworks. No recycled advice.
+          </p>
+
+          <!-- ⚙️ REPLACE HREF WITH YOUR CALENDLY LINK -->
+          <a href="https://calendly.com/YOUR-LINK" class="btn btn-book" target="_blank" rel="noopener">
+            Book Your Strategy Session →
+          </a>
+
+          <p style="font-size:0.72rem; color:var(--ink-dim); margin-top:14px; line-height:1.5;">
+            Limited availability each week. First-come, first-served.
+          </p>
+        </div>
+
+      </div>
+    </div><!-- /screen-paid-result -->
+
+
+  </div><!-- /app-shell -->
+
+  <!-- ================================================================
+       FOOTER
+  ================================================================ -->
+  <div class="app-footer">
+    © 2025 Blackline Strategy Partners &nbsp;·&nbsp; Results are confidential &nbsp;·&nbsp; Not financial advice
+  </div>
+
+
+  <!-- ================================================================
+       JAVASCRIPT
+  ================================================================ -->
+  <script>
+
+    /* ================================================================
+       SECTION: QUESTION BANK
+       10 questions — 2 per FOCUS category.
+       Options scored 1 (lowest) to 4 (highest).
+       Category slugs: vision | offer | acquisition | economics | systems
+    ================================================================ */
+    const QUESTIONS = [
+
+      /* ── FOUNDER VISION ── */
+      {
+        category: "vision",
+        categoryLabel: "Founder Vision",
+        text: "How clearly defined and actionable is your vision for where this business is going over the next 12 months?",
+        options: [
+          { label: "Vague or undefined — I'm mostly reacting to what comes up each week.", score: 1 },
+          { label: "Broadly defined — I have a general sense of direction but it's not specific enough to drive decisions.", score: 2 },
+          { label: "Reasonably clear — I have a direction, though it's not yet a consistent filter for priorities.", score: 3 },
+          { label: "Sharp and specific — my vision is explicit, documented, and actively shapes my priorities.", score: 4 }
+        ]
+      },
+      {
+        category: "vision",
+        categoryLabel: "Founder Vision",
+        text: "How consistently does your day-to-day work align with your top strategic priorities?",
+        options: [
+          { label: "Rarely — urgent tasks consistently pull me away from what actually matters most.", score: 1 },
+          { label: "Sometimes — I can see the misalignment but haven't fixed the structure yet.", score: 2 },
+          { label: "Most of the time — I stay on strategy more often than not, though drift still happens.", score: 3 },
+          { label: "Consistently — my schedule reflects my priorities and I protect that alignment actively.", score: 4 }
+        ]
+      },
+
+      /* ── OFFER CLARITY ── */
+      {
+        category: "offer",
+        categoryLabel: "Offer Clarity",
+        text: "How clearly defined and differentiated is your core offer — what you sell, who it's for, and the specific result it produces?",
+        options: [
+          { label: "Unclear — I describe it differently depending on who I'm talking to.", score: 1 },
+          { label: "Partially clear — the offer exists but it's still too broad or not well-differentiated.", score: 2 },
+          { label: "Mostly clear — I can articulate it well, but I'm still refining the positioning and packaging.", score: 3 },
+          { label: "Very clear — my offer is sharply defined, consistently described, and meaningfully differentiated.", score: 4 }
+        ]
+      },
+      {
+        category: "offer",
+        categoryLabel: "Offer Clarity",
+        text: "How consistently does your offer convert interested prospects into paying clients?",
+        options: [
+          { label: "Inconsistently — conversion rates vary widely and I'm not sure why.", score: 1 },
+          { label: "Below where I want — I close some, but the process feels uncertain and slow.", score: 2 },
+          { label: "Reasonably well — I have a pattern that works, but it's not fully systematized.", score: 3 },
+          { label: "Reliably — my offer converts consistently and I understand why it works.", score: 4 }
+        ]
+      },
+
+      /* ── CUSTOMER ACQUISITION ── */
+      {
+        category: "acquisition",
+        categoryLabel: "Customer Acquisition",
+        text: "How reliable and predictable is your current pipeline of new leads or prospective clients?",
+        options: [
+          { label: "Unpredictable — feast or famine, with no consistent rhythm.", score: 1 },
+          { label: "Unreliable — I get leads, but the volume and quality are inconsistent and hard to control.", score: 2 },
+          { label: "Somewhat reliable — I have a channel that works but it's not fully systematized yet.", score: 3 },
+          { label: "Predictable — I have a reliable, repeatable acquisition engine I can depend on.", score: 4 }
+        ]
+      },
+      {
+        category: "acquisition",
+        categoryLabel: "Customer Acquisition",
+        text: "How clear and repeatable is your sales or conversion process from first contact to closed deal?",
+        options: [
+          { label: "Ad hoc — every sale happens differently, driven by circumstances rather than a process.", score: 1 },
+          { label: "Informal — I have instincts that guide it, but nothing documented or truly repeatable.", score: 2 },
+          { label: "Mostly defined — I have a consistent approach, though it still depends heavily on the founder.", score: 3 },
+          { label: "Fully defined — my conversion process is documented, consistent, and largely founder-independent.", score: 4 }
+        ]
+      },
+
+      /* ── UNIT ECONOMICS ── */
+      {
+        category: "economics",
+        categoryLabel: "Unit Economics",
+        text: "How clearly do you understand your actual margins, cost to deliver, and profitability per client or transaction?",
+        options: [
+          { label: "Not clearly — I'm uncertain about actual margins and delivery costs.", score: 1 },
+          { label: "Roughly — I have a general sense but haven't built a precise model.", score: 2 },
+          { label: "Reasonably well — I understand my unit economics, though some areas are still fuzzy.", score: 3 },
+          { label: "Very clearly — I have a detailed model and make decisions from it consistently.", score: 4 }
+        ]
+      },
+      {
+        category: "economics",
+        categoryLabel: "Unit Economics",
+        text: "How intentional and confident are you in your current pricing and revenue model?",
+        options: [
+          { label: "Not intentional — pricing was set by guessing or matching competitors, and I'm not sure it's right.", score: 1 },
+          { label: "Somewhat — I've thought about it, but pricing still feels more reactive than strategic.", score: 2 },
+          { label: "Mostly confident — my pricing works, though I know there's room to optimize.", score: 3 },
+          { label: "Very intentional — my pricing reflects clear value and is set from a strong economic foundation.", score: 4 }
+        ]
+      },
+
+      /* ── SYSTEMS & SCALABILITY ── */
+      {
+        category: "systems",
+        categoryLabel: "Systems & Scalability",
+        text: "How systematized are your core business operations — delivery, onboarding, client communication, and internal workflows?",
+        options: [
+          { label: "Mostly in my head — processes exist but aren't documented or consistent.", score: 1 },
+          { label: "Partially documented — some things are written down but much relies on my direct involvement.", score: 2 },
+          { label: "Reasonably systematized — key processes are documented and mostly run without me in the loop.", score: 3 },
+          { label: "Well-systematized — operations are documented, consistent, and do not depend on founder presence.", score: 4 }
+        ]
+      },
+      {
+        category: "systems",
+        categoryLabel: "Systems & Scalability",
+        text: "How confident are you that your current model could handle 2–3× your current volume without breaking or requiring a proportional increase in your personal time?",
+        options: [
+          { label: "Not at all — the model is already stretched and depends almost entirely on me.", score: 1 },
+          { label: "Somewhat — I could grow modestly, but anything significant would require rebuilding how we operate.", score: 2 },
+          { label: "Mostly — I've built some leverage, and scaling is feasible with some operational investment.", score: 3 },
+          { label: "Very confident — the infrastructure is in place to absorb meaningful growth without founder bottleneck.", score: 4 }
+        ]
+      }
+
+    ]; /* end QUESTIONS */
+
+
+    /* ================================================================
+       SECTION: RESULT CONTENT LIBRARY
+       Full copy for all 5 FOCUS categories — both free and paid.
+    ================================================================ */
+    const RESULTS = {
+
+      /* ─────────────────────────────────────────── */
+      vision: {
+        tag:      "Founder Vision",
+        headline: "Primary Bottleneck: Founder Vision",
+
+        /* FREE */
+        subline: (name) => `${name}, your diagnostic indicates that strategic vision — where you're going and how your daily work connects to that direction — is the primary constraint limiting your growth right now.`,
+
+        meaning: `Your business is not slowing down because you lack effort or capability. It's slowing down because the strategic foundation — where you're going, why it matters, and how daily work connects to that direction — hasn't been defined with enough specificity to drive fast, confident decisions. Without a clear founder vision, priorities drift, decisions take longer, and the business runs harder without running smarter.`,
+
+        bullets: [
+          "You find yourself reacting to opportunities rather than filtering them through a clear strategic lens.",
+          "Daily tasks often feel disconnected from long-term direction, even when you're working hard.",
+          "Strategic decisions take longer than they should because the north star isn't anchored well enough to make filtering fast."
+        ],
+
+        next: `The highest-leverage move at this stage is to define your vision with enough specificity that it becomes a decision filter — not a motivational statement, but an operating tool. A focused session to anchor your 12-month direction and top three priorities can change the quality of every decision you make afterward.`,
+
+        /* PAID */
+        deep: `Most founders treat vision as a one-time exercise — something to write down and revisit annually. But vision is actually an operating tool. When it's sharp, it compresses decision time, focuses energy, and makes delegation natural. When it's vague or misaligned with daily activity, it creates a persistent drag on the entire business. You're not missing ambition. You're missing strategic specificity — and that gap shows up in every meeting, every decision, and every week of work.`,
+
+        urgency: `The compounding cost of a vision gap is rarely visible in any single week. It shows up over quarters — in slightly slower decision-making, in slightly misaligned execution, in the pattern of doing a lot without ever feeling like you're gaining real ground. The longer the gap persists, the more it becomes the ceiling — and the harder it becomes to recognize from the inside. The founders who break through it do so by treating vision as infrastructure, not inspiration.`,
+
+        moves: [
+          "Write a one-page Vision Anchor this week: where you're going in 12 months, your three non-negotiable priorities, and five things you're actively saying no to right now.",
+          "Audit your last two weeks of decisions — how many were filtered through a clear strategic lens? Which ones weren't? This gap is your immediate target.",
+          "Set a quarterly vision review ritual: not a motivation session, but a structured check-in where you compare your current work to your stated direction and adjust accordingly.",
+          "Book a strategy session to pressure-test your direction, identify misalignments in your current work, and build a 30-day execution plan anchored to a clear north star."
+        ],
+
+        /* IMPACT RANGES — used by the calculator */
+        impact: {
+          revenuePct:   [0.08, 0.18],    /* 8%–18% leakage */
+          weeklyHours:  [4, 10],         /* hrs/week wasted */
+          growth90Day:  [0.02, 0.06]     /* 2%–6% missed growth */
+        }
+      },
+      /* ─────────────────────────────────────────── */
+
+      offer: {
+        tag:      "Offer Clarity",
+        headline: "Primary Bottleneck: Offer Clarity",
+
+        subline: (name) => `${name}, your diagnostic indicates that offer clarity — how well your core offer is defined, differentiated, and communicated — is the primary constraint limiting your growth right now.`,
+
+        meaning: `Your business isn't stuck because the market doesn't want what you do. It's stuck because your offer hasn't been defined, packaged, or communicated with enough specificity to convert consistently. When an offer is unclear, the sales process becomes a negotiation, content becomes vague, and word-of-mouth breaks down. Most founders mistake offer confusion for a marketing problem — but it almost always starts with the offer itself.`,
+
+        bullets: [
+          "You find yourself over-explaining what you do, or getting different responses depending on how you describe it.",
+          "Your conversion rate is inconsistent — some clients say yes quickly, while others take far too long or fall off entirely.",
+          "You're not fully confident that your offer is differentiated enough to stand out in a clear, specific way without discounting."
+        ],
+
+        next: `Offer clarity comes before marketing, before content, and before sales. Spend dedicated time defining your offer in concrete terms: who it's for, what result it produces, how it's delivered, and what makes it meaningfully different. A well-defined offer simplifies every other part of your business.`,
+
+        deep: `An unclear offer is one of the most expensive hidden costs in a business. It affects not just sales, but marketing, pricing, referrals, and team alignment. When founders struggle to articulate their offer consistently, they compensate by discounting, over-delivering, or attracting clients who aren't ideal fits — all of which compound over time. The fix isn't a messaging rewrite. It's a structural offer redesign followed by precise communication.`,
+
+        urgency: `Offer confusion creates a compounding drag that gets more expensive as your business grows. Every piece of marketing you create without a sharp offer loses efficiency. Every prospect conversation that takes longer than it should is a symptom. Every discount you give to close a deal is a cost. The longer this persists, the more entrenched the pattern becomes — and the larger the cleanup required. The founders who solve this early gain an asymmetric advantage in every other part of the business.`,
+
+        moves: [
+          "Write your offer as a single sentence: 'I help [specific customer] achieve [specific result] through [method] — unlike others who [key differentiator].' If you can't complete this cleanly, that's your starting point.",
+          "Audit your last five prospect conversations: where did you lose clarity? Where did the prospect ask the same question twice? Those are the offer gaps to close first.",
+          "Define three clear pricing tiers or packages with zero ambiguity about what's included. If a prospect has to ask 'what's included?' — the offer isn't clear yet.",
+          "Book a strategy session to diagnose your offer structure, sharpen your positioning statement, and build a version you can test in real conversations immediately."
+        ],
+
+        impact: {
+          revenuePct:   [0.15, 0.30],
+          weeklyHours:  [5, 12],
+          growth90Day:  [0.04, 0.10]
+        }
+      },
+      /* ─────────────────────────────────────────── */
+
+      acquisition: {
+        tag:      "Customer Acquisition",
+        headline: "Primary Bottleneck: Customer Acquisition",
+
+        subline: (name) => `${name}, your diagnostic indicates that customer acquisition — the reliability and repeatability of how new clients find and choose you — is the primary constraint limiting your growth right now.`,
+
+        meaning: `Your business isn't stuck because the offer is wrong. It's stuck because there isn't a reliable, repeatable system for bringing the right prospects to your door consistently. Customer Acquisition is the most visible bottleneck because the impact is immediate: no pipeline means no revenue. But it's also one of the most fixable, once the right channel, message, and process are identified and systematized.`,
+
+        bullets: [
+          "Your lead flow is inconsistent — feast or famine, with no reliable rhythm or predictable pipeline.",
+          "You're not confident in which channels are actually producing qualified results versus which are just consuming time and energy.",
+          "Your follow-up and conversion process varies by situation, making it hard to improve because it's never quite the same twice."
+        ],
+
+        next: `Before adding new channels or tactics, audit what's already working. Identify your single best-performing acquisition source and invest in systematizing it before expanding elsewhere. Consistency in one channel beats fragmentation across five.`,
+
+        deep: `Most founders approach customer acquisition as a collection of tactics rather than a system. They try a new platform, run a campaign, see some results, get distracted, and reset. The compounding gains that come from a systematized, repeatable acquisition engine never materialize — because the system never gets fully built. The solution isn't more marketing. It's architecture: a clear channel strategy, a defined conversion path, and a process that runs whether or not the founder is driving it personally.`,
+
+        urgency: `Every week without a reliable acquisition engine is a week of capped growth. The business is limited not by demand, but by the founder's personal capacity to hustle leads into the pipeline. This ceiling is invisible when it first appears and feels increasingly unmovable the longer it goes unaddressed. The founders who break through it share one common move: they stopped adding tactics and started building a system. The earlier that shift happens, the more compounding value it produces.`,
+
+        moves: [
+          "Identify your single highest-converting acquisition channel. Commit 80% of your acquisition energy to that channel for the next 60 days before adding anything new.",
+          "Build a simple pipeline tracker: prospects → conversations → proposals → closed. Know your conversion rate at each stage. You can't improve what you're not measuring.",
+          "Create a follow-up protocol: what happens after every lead conversation? How many touchpoints, over what timeline, in what format, by whom? Document it and run it consistently.",
+          "Book a strategy session to map your full acquisition system and identify the single lever that will produce the fastest, most compounding results for your specific business."
+        ],
+
+        impact: {
+          revenuePct:   [0.18, 0.35],
+          weeklyHours:  [6, 15],
+          growth90Day:  [0.05, 0.12]
+        }
+      },
+      /* ─────────────────────────────────────────── */
+
+      economics: {
+        tag:      "Unit Economics",
+        headline: "Primary Bottleneck: Unit Economics",
+
+        subline: (name) => `${name}, your diagnostic indicates that unit economics — how well you understand and optimize the profitability of your core offer — is the primary constraint limiting your growth right now.`,
+
+        meaning: `Your business isn't stuck because you lack revenue — it may be stuck because the economics of each sale aren't working as hard as they should be. Unit Economics is about understanding and optimizing the profitability of your core transactions: what it costs to acquire a customer, what they're worth over time, and how much margin each offer generates. Without this clarity, a business can grow in revenue while quietly becoming less financially healthy.`,
+
+        bullets: [
+          "You're not fully clear on your actual cost to acquire a customer or the true cost to deliver your core offer.",
+          "Profit margins feel uncertain or inconsistent — revenue comes in, but the net picture isn't always clear.",
+          "Pricing decisions are made by feel or competitive comparison rather than from a clear understanding of your own economics."
+        ],
+
+        next: `Start by building a simple unit economics model: revenue per client, cost to deliver, cost to acquire, and net margin per engagement. Even a rough model reveals insights that immediately improve your pricing, packaging, and client selection decisions.`,
+
+        deep: `Founders with a unit economics gap are often growing — but not compounding. Revenue increases, but the business doesn't get proportionally more efficient or more profitable. This is the silent growth killer: you add clients but not margin, you add team but not leverage, you add complexity but not compounding return. The fix isn't always price increases — it's a structural audit of where value is created, where it's being lost, and where you're subsidizing work that shouldn't be in the model at all.`,
+
+        urgency: `Unit economics problems tend to be invisible at low revenue and painful at higher revenue. Founders who ignore this gap often find that scaling makes things worse, not better — because the inefficiencies in the model get amplified at volume. Solving this before you scale is substantially less costly than rebuilding pricing, packaging, and client relationships after the business has grown around a flawed economic foundation.`,
+
+        moves: [
+          "Calculate your gross margin per client engagement this week. If you can't — that's the first problem to solve, and the highest-leverage place to start.",
+          "Rank your top five clients by net profitability — not by revenue. Is your most profitable work also your most marketed work? If not, that gap is costing you significantly.",
+          "Audit your pricing against your real delivery costs, including your time at a fair hourly rate. Where are you underpriced? Where are you over-delivering relative to what you're charging?",
+          "Book a strategy session to build a simple unit economics model for your business and identify your highest-leverage pricing, packaging, and client selection adjustments."
+        ],
+
+        impact: {
+          revenuePct:   [0.12, 0.28],
+          weeklyHours:  [4, 10],
+          growth90Day:  [0.04, 0.10]
+        }
+      },
+      /* ─────────────────────────────────────────── */
+
+      systems: {
+        tag:      "Systems & Scalability",
+        headline: "Primary Bottleneck: Systems & Scalability",
+
+        subline: (name) => `${name}, your diagnostic indicates that systems and scalability — how well your operations are built to run without founder-dependency — is the primary constraint limiting your growth right now.`,
+
+        meaning: `Your business isn't stuck because you lack capability — it's stuck because too much of what makes it work lives in your head, your habits, or your direct involvement. Systems & Scalability is about building the operational infrastructure that lets your business run with more consistency, more leverage, and less dependence on the founder being present in every decision and every delivery moment.`,
+
+        bullets: [
+          "The business would slow down or experience problems if you stepped back for more than two weeks.",
+          "Onboarding, delivery, and client communication are handled differently each time, depending on your bandwidth and situation.",
+          "You've hit a ceiling that feels less like a market problem and more like an internal capacity problem — you simply can't take on more without burning out."
+        ],
+
+        next: `Systems work begins with a capacity audit: identify the top five tasks you do every week that could be documented, delegated, or automated. You don't need a full operations overhaul — you need three to five high-leverage processes systematized well enough to run without you.`,
+
+        deep: `A systems gap is the most common growth ceiling for founders moving from early traction to scale. The tactics that produced your current revenue — hustle, flexibility, founder-led everything — become the exact constraints that prevent the next level. The business is built around your personal bandwidth, which means it can only grow as fast as you can personally work. The path forward isn't working harder. It's building a system that compounds your effort rather than simply reflecting it.`,
+
+        urgency: `Every week without documented, delegatable systems is a week where growth is capped by founder capacity. This ceiling is easy to ignore when it first appears because the business is still moving. But the cost compounds: the longer the dependency persists, the harder it becomes to transition out of it — and the more value gets locked inside a single person rather than inside a scalable asset. The founders who build systems early end up owning businesses. The ones who don't end up owning jobs.`,
+
+        moves: [
+          "Do a process audit this week: list every task you perform that takes more than 30 minutes and happens more than twice a month. That list is your systems backlog.",
+          "Pick the three highest-frequency, most-repeatable tasks from that list. Document them at the level where someone else could do them. That's systems work.",
+          "Identify one task you can delegate, automate, or eliminate entirely in the next 30 days. Start with that — not with a full operations overhaul.",
+          "Book a strategy session to audit your current founder-dependency, identify your highest-leverage systems investments, and build a 60-day infrastructure plan."
+        ],
+
+        impact: {
+          revenuePct:   [0.10, 0.25],
+          weeklyHours:  [7, 18],
+          growth90Day:  [0.03, 0.09]
+        }
+      }
+
+    }; /* end RESULTS */
+
+
+    /* ================================================================
+       SECTION: REVENUE BAND → ANNUAL REVENUE MIDPOINT
+       Used to calculate estimated dollar impact.
+    ================================================================ */
+    const REVENUE_MIDPOINTS = {
+      "pre-revenue":  null,       /* special case: show % only */
+      "under-50k":    25000,
+      "50k-100k":     75000,
+      "100k-250k":    175000,
+      "250k-400k":    325000,
+      "400k-750k":    575000,
+      "750k-plus":    1000000     /* conservative $1M estimate */
+    };
+
+    /* ================================================================
+       SECTION: CATEGORY METADATA (label, short abbreviation)
+    ================================================================ */
+    const CATEGORY_META = {
+      vision:      { label: "Founder Vision",        abbr: "Vision" },
+      offer:       { label: "Offer Clarity",          abbr: "Offer" },
+      acquisition: { label: "Customer Acquisition",   abbr: "Acq." },
+      economics:   { label: "Unit Economics",          abbr: "Econ." },
+      systems:     { label: "Systems & Scale",         abbr: "Systems" }
+    };
+
+    const CATEGORY_ORDER = ["vision", "offer", "acquisition", "economics", "systems"];
+
+
+    /* ================================================================
+       SECTION: APP STATE
+    ================================================================ */
+    let currentQ  = 0;
+    let answers   = new Array(QUESTIONS.length).fill(null);
+
+
+    /* ================================================================
+       SECTION: SCREEN NAVIGATION
+    ================================================================ */
+    function showScreen(id) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+
+    /* ================================================================
+       SECTION: INTAKE SUBMIT
+    ================================================================ */
+    function submitIntake() {
+      const fname   = document.getElementById('in-fname').value.trim();
+      const email   = document.getElementById('in-email').value.trim();
+      const biz     = document.getElementById('in-biz').value.trim();
+      const revenue = document.getElementById('in-revenue').value;
+      const errEl   = document.getElementById('intake-err');
+
+      if (!fname || !email || !biz || !revenue) {
+        errEl.classList.add('visible');
+        return;
+      }
+
+      errEl.classList.remove('visible');
+
+      /* Save to localStorage */
+      localStorage.setItem('ffs_intake', JSON.stringify({
+        firstName:    fname,
+        email:        email,
+        businessName: biz,
+        revenueBand:  revenue,
+        bizType:      document.getElementById('in-type').value || ''
+      }));
+
+      /* Reset question state */
+      currentQ = 0;
+      answers  = new Array(QUESTIONS.length).fill(null);
+
+      renderQuestion(0);
+      showScreen('screen-questions');
+    }
+
+
+    /* ================================================================
+       SECTION: RENDER QUESTION
+    ================================================================ */
+    function renderQuestion(idx) {
+      const q      = QUESTIONS[idx];
+      const total  = QUESTIONS.length;
+      const pct    = Math.round(((idx + 1) / total) * 100);
+      const labels = ['A','B','C','D'];
+
+      /* Progress */
+      document.getElementById('q-progress-label').textContent = `Question ${idx + 1} of ${total}`;
+      document.getElementById('q-progress-pct').textContent   = `${pct}%`;
+      document.getElementById('q-progress-fill').style.width  = `${pct}%`;
+
+      /* Category chip */
+      document.getElementById('q-category-chip').textContent = q.categoryLabel;
+
+      /* Question text */
+      document.getElementById('q-text').textContent = q.text;
+
+      /* Options */
+      const optContainer = document.getElementById('q-options');
+      optContainer.innerHTML = '';
+
+      q.options.forEach((opt, i) => {
+        const btn = document.createElement('button');
+        btn.className = 'option-btn' + (answers[idx] === i ? ' selected' : '');
+        btn.innerHTML = `<span class="option-letter">${labels[i]}</span><span>${opt.label}</span>`;
+        btn.addEventListener('click', () => selectAnswer(idx, i));
+        optContainer.appendChild(btn);
+      });
+
+      /* Back button */
+      const backBtn = document.getElementById('q-back-btn');
+      backBtn.style.visibility = idx === 0 ? 'hidden' : 'visible';
+
+      /* Next button label */
+      document.getElementById('q-next-btn').textContent =
+        idx === total - 1 ? 'View My Results →' : 'Next →';
+    }
+
+
+    /* ================================================================
+       SECTION: SELECT ANSWER
+    ================================================================ */
+    function selectAnswer(qIdx, optIdx) {
+      answers[qIdx] = optIdx;
+      renderQuestion(qIdx);
+    }
+
+
+    /* ================================================================
+       SECTION: NAVIGATE QUESTIONS
+    ================================================================ */
+    function nextQuestion() {
+      if (answers[currentQ] === null) {
+        /* Flash prompt to select */
+        const opts = document.getElementById('q-options');
+        opts.style.opacity = '0.35';
+        setTimeout(() => opts.style.opacity = '1', 280);
+        return;
+      }
+
+      if (currentQ < QUESTIONS.length - 1) {
+        currentQ++;
+        renderQuestion(currentQ);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        buildResults();
+      }
+    }
+
+    function prevQuestion() {
+      if (currentQ > 0) {
+        currentQ--;
+        renderQuestion(currentQ);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+
+    /* ================================================================
+       SECTION: SCORING ENGINE
+       Calculates average score per category.
+       Primary bottleneck = lowest-scoring category.
+       Returns categoryScores (0–100), primaryConstraint slug.
+    ================================================================ */
+    function calcScores() {
+      /* Accumulate raw scores per category */
+      const raw = { vision: [], offer: [], acquisition: [], economics: [], systems: [] };
+
+      QUESTIONS.forEach((q, i) => {
+        if (answers[i] !== null) {
+          raw[q.category].push(q.options[answers[i]].score);
+        }
+      });
+
+      /* Average per category, convert to 0–100 */
+      const scores = {};
+      CATEGORY_ORDER.forEach(cat => {
+        const arr = raw[cat];
+        const avg = arr.length > 0 ? arr.reduce((a,b) => a + b, 0) / arr.length : 2.5;
+        scores[cat] = Math.round(((avg - 1) / 3) * 100); /* 1–4 → 0–100 */
+      });
+
+      /* Primary = lowest score */
+      const primary = CATEGORY_ORDER.reduce((a, b) => scores[a] <= scores[b] ? a : b);
+
+      return { scores, primary };
+    }
+
+
+    /* ================================================================
+       SECTION: IMPACT CALCULATOR
+       Estimates revenue leakage, time waste, and 90-day missed growth
+       based on the revenue band and constraint category ranges.
+    ================================================================ */
+    function calcImpact(constraintKey, revenueBand) {
+      const { revenuePct, weeklyHours, growth90Day } = RESULTS[constraintKey].impact;
+      const annualRevenue = REVENUE_MIDPOINTS[revenueBand];
+
+      /* Time waste range (always available) */
+      const timeRange = `${weeklyHours[0]}–${weeklyHours[1]} hrs/week`;
+
+      /* If pre-revenue, skip dollar amounts */
+      if (!annualRevenue) {
+        const growthRange = `${(growth90Day[0]*100).toFixed(0)}%–${(growth90Day[1]*100).toFixed(0)}%`;
+        return {
+          revLabel:  "N/A (pre-revenue)",
+          revDesc:   "Dollar estimates require a revenue baseline.",
+          timeLabel: timeRange,
+          timeDesc:  "Based on typical founder patterns at this stage.",
+          growthLabel: growthRange,
+          growthDesc: "Estimated missed growth opportunity over 90 days.",
+          disclaimer: "Based on typical founder patterns. Ranges are directional estimates, not exact projections."
+        };
+      }
+
+      /* Dollar leakage range */
+      const leakLow  = Math.round(annualRevenue * revenuePct[0]);
+      const leakHigh = Math.round(annualRevenue * revenuePct[1]);
+
+      const fmt = (n) => {
+        if (n >= 1000000) return `$${(n/1000000).toFixed(1)}M`;
+        if (n >= 1000)    return `$${Math.round(n/1000)}K`;
+        return `$${n}`;
+      };
+
+      /* 90-day missed revenue */
+      const grow90Low  = Math.round(annualRevenue * growth90Day[0] / 4); /* quarterly fraction */
+      const grow90High = Math.round(annualRevenue * growth90Day[1] / 4);
+
+      return {
+        revLabel:    `${fmt(leakLow)} – ${fmt(leakHigh)}/yr`,
+        revDesc:     `Estimated annual revenue leakage based on your reported revenue range (${revenuePct[0]*100}%–${revenuePct[1]*100}% of revenue).`,
+        timeLabel:   timeRange,
+        timeDesc:    "Estimated weekly hours lost to decisions, rework, and inefficiency from this bottleneck.",
+        growthLabel: `${fmt(grow90Low)} – ${fmt(grow90High)}`,
+        growthDesc:  "Estimated 90-day revenue growth opportunity currently left unrealized.",
+        disclaimer:  `Based on typical founder patterns at the ${revenueBand.replace(/-/g,' ')} revenue stage. All figures are directional estimates — actual impact may vary based on your specific situation.`
+      };
+    }
+
+
+    /* ================================================================
+       SECTION: BUILD & INJECT RESULTS
+    ================================================================ */
+    function buildResults() {
+      const { scores, primary } = calcScores();
+      const result  = RESULTS[primary];
+      const intake  = JSON.parse(localStorage.getItem('ffs_intake') || '{}');
+      const name    = intake.firstName || 'Founder';
+      const revenue = intake.revenueBand || 'pre-revenue';
+      const impact  = calcImpact(primary, revenue);
+
+      /* Save to localStorage */
+      localStorage.setItem('ffs_result', JSON.stringify({
+        primary,
+        scores,
+        impact,
+        timestamp: new Date().toISOString(),
+        intake
+      }));
+
+      /* ── Inject FREE RESULT ── */
+      populateScorecard('free-scorecard-grid', scores, primary);
+      document.getElementById('free-result-tag').textContent      = result.tag;
+      document.getElementById('free-result-headline').textContent = result.headline;
+      document.getElementById('free-result-sub').textContent      = result.subline(name);
+      document.getElementById('free-meaning').textContent         = result.meaning;
+      document.getElementById('free-next').textContent            = result.next;
+
+      const freeBullets = document.getElementById('free-bullets');
+      freeBullets.innerHTML = '';
+      result.bullets.forEach(b => {
+        const li = document.createElement('li');
+        li.textContent = b;
+        freeBullets.appendChild(li);
+      });
+
+      /* ── Inject PAID RESULT ── */
+      populateScorecard('paid-scorecard-grid', scores, primary);
+      document.getElementById('paid-result-tag').textContent      = result.tag;
+      document.getElementById('paid-result-headline').textContent = result.headline;
+      document.getElementById('paid-result-sub').textContent      = `${name}, here is your full strategic breakdown based on your FOCUS Scorecard results.`;
+      document.getElementById('paid-deep').textContent            = result.deep;
+      document.getElementById('paid-urgency').textContent         = result.urgency;
+
+      /* Impact grid */
+      const impactGrid = document.getElementById('paid-impact-grid');
+      impactGrid.innerHTML = `
+        <div class="impact-cell">
+          <div class="impact-cell-label">Est. Revenue Leakage</div>
+          <div class="impact-cell-value">${impact.revLabel}</div>
+          <div class="impact-cell-desc">${impact.revDesc}</div>
+        </div>
+        <div class="impact-cell">
+          <div class="impact-cell-label">Est. Weekly Time Waste</div>
+          <div class="impact-cell-value">${impact.timeLabel}</div>
+          <div class="impact-cell-desc">${impact.timeDesc}</div>
+        </div>
+        <div class="impact-cell">
+          <div class="impact-cell-label">90-Day Missed Growth</div>
+          <div class="impact-cell-value">${impact.growthLabel}</div>
+          <div class="impact-cell-desc">${impact.growthDesc}</div>
+        </div>
+      `;
+      document.getElementById('paid-impact-disclaimer').textContent = impact.disclaimer;
+
+      /* Next best moves */
+      const movesList = document.getElementById('paid-moves');
+      movesList.innerHTML = '';
+      result.moves.forEach(move => {
+        const li = document.createElement('li');
+        li.textContent = move;
+        movesList.appendChild(li);
+      });
+
+      showScreen('screen-free-result');
+    }
+
+
+    /* ================================================================
+       SECTION: SCORECARD GRID BUILDER
+       Renders a visual scorecard with all 5 category scores,
+       highlighting the primary bottleneck cell.
+    ================================================================ */
+    function populateScorecard(gridId, scores, primary) {
+      const grid = document.getElementById(gridId);
+      grid.innerHTML = '';
+
+      CATEGORY_ORDER.forEach(cat => {
+        const score = scores[cat];
+        const isPrimary = cat === primary;
+        const meta  = CATEGORY_META[cat];
+
+        const cell = document.createElement('div');
+        cell.className = 'score-cell' + (isPrimary ? ' is-primary' : '');
+
+        /* Score color for fill bar */
+        const fillColor = isPrimary
+          ? 'var(--accent)'
+          : score >= 67 ? 'var(--score-high)'
+          : score >= 40 ? 'var(--score-mid)'
+          : 'var(--score-low)';
+
+        cell.innerHTML = `
+          <div class="score-cell-label">${meta.abbr}</div>
+          <div class="score-cell-num">${score}</div>
+          <div class="score-cell-bar">
+            <div class="score-cell-fill" style="width:${score}%; background:${fillColor};"></div>
+          </div>
+        `;
+        grid.appendChild(cell);
+      });
+    }
+
+
+    /* ================================================================
+       SECTION: PAID RESULT UNLOCK
+       Three ways to unlock:
+         1. Redirect from Stripe: yoursite.com?paid=true
+         2. Call unlockPaidResult() from Stripe webhook JS callback
+         3. Test: call unlockPaidResult() in browser console
+    ================================================================ */
+    function unlockPaidResult() {
+      showScreen('screen-paid-result');
+    }
+
+    /* Auto-check URL on load */
+    window.addEventListener('DOMContentLoaded', () => {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('paid') === 'true') {
+        const saved  = JSON.parse(localStorage.getItem('ffs_result') || '{}');
+        const intake = JSON.parse(localStorage.getItem('ffs_intake') || '{}');
+
+        if (saved.primary) {
+          /* Rehydrate both result pages from saved data */
+          const result = RESULTS[saved.primary];
+          const impact = saved.impact || calcImpact(saved.primary, intake.revenueBand || 'pre-revenue');
+          const name   = intake.firstName || 'Founder';
+
+          populateScorecard('free-scorecard-grid',  saved.scores, saved.primary);
+          populateScorecard('paid-scorecard-grid',  saved.scores, saved.primary);
+
+          /* Free result */
+          document.getElementById('free-result-tag').textContent      = result.tag;
+          document.getElementById('free-result-headline').textContent = result.headline;
+          document.getElementById('free-result-sub').textContent      = result.subline(name);
+          document.getElementById('free-meaning').textContent         = result.meaning;
+          document.getElementById('free-next').textContent            = result.next;
+          const fb = document.getElementById('free-bullets');
+          fb.innerHTML = '';
+          result.bullets.forEach(b => { const li = document.createElement('li'); li.textContent = b; fb.appendChild(li); });
+
+          /* Paid result */
+          document.getElementById('paid-result-tag').textContent      = result.tag;
+          document.getElementById('paid-result-headline').textContent = result.headline;
+          document.getElementById('paid-result-sub').textContent      = `${name}, here is your full strategic breakdown.`;
+          document.getElementById('paid-deep').textContent            = result.deep;
+          document.getElementById('paid-urgency').textContent         = result.urgency;
+
+          const ig = document.getElementById('paid-impact-grid');
+          ig.innerHTML = `
+            <div class="impact-cell">
+              <div class="impact-cell-label">Est. Revenue Leakage</div>
+              <div class="impact-cell-value">${impact.revLabel}</div>
+              <div class="impact-cell-desc">${impact.revDesc}</div>
+            </div>
+            <div class="impact-cell">
+              <div class="impact-cell-label">Est. Weekly Time Waste</div>
+              <div class="impact-cell-value">${impact.timeLabel}</div>
+              <div class="impact-cell-desc">${impact.timeDesc}</div>
+            </div>
+            <div class="impact-cell">
+              <div class="impact-cell-label">90-Day Missed Growth</div>
+              <div class="impact-cell-value">${impact.growthLabel}</div>
+              <div class="impact-cell-desc">${impact.growthDesc}</div>
+            </div>
+          `;
+          document.getElementById('paid-impact-disclaimer').textContent = impact.disclaimer;
+
+          const ml = document.getElementById('paid-moves');
+          ml.innerHTML = '';
+          result.moves.forEach(m => { const li = document.createElement('li'); li.textContent = m; ml.appendChild(li); });
+
+          showScreen('screen-paid-result');
+        } else {
+          showScreen('screen-intro');
+        }
+      }
+    });
+
+  </script>
+
+</body>
+</html>
